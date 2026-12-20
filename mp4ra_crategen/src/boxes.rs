@@ -19,7 +19,7 @@ impl BoxGen {
     }
 
     fn create_const_name(&self, text: &str) -> String {
-        self.create_base_name(text).trim().to_uppercase()
+        crate::collapse_underscores(self.create_base_name(text).trim()).to_uppercase()
     }
     fn create_base_name(&self, text: &str) -> String {
         // handle codes starting '!'

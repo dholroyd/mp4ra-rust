@@ -19,6 +19,17 @@ pub(crate) fn doc_attrs(doc: &str) -> Vec<syn::Attribute> {
         .collect()
 }
 
+/// Collapses runs of `_` so upstream CSV punctuation changes don't produce names like `FOO__BAR`.
+pub(crate) fn collapse_underscores(name: &str) -> String {
+    let mut out = String::with_capacity(name.len());
+    for c in name.chars() {
+        if !(c == '_' && out.ends_with('_')) {
+            out.push(c);
+        }
+    }
+    out
+}
+
 fn main() {
     let mut items: Vec<syn::Item> = Vec::new();
 

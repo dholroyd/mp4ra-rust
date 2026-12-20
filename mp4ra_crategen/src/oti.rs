@@ -23,9 +23,7 @@ impl OtiGen {
     }
 
     fn create_const_name(&self, oti: &Record) -> String {
-        self.create_base_name(oti)
-            .to_case(Case::UpperSnake)
-            .to_string()
+        crate::collapse_underscores(&self.create_base_name(oti).to_case(Case::UpperSnake))
     }
     fn create_base_name(&self, oti: &Record) -> String {
         if oti.specification == "Deprecated" {
