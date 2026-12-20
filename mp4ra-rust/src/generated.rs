@@ -2293,7 +2293,7 @@ impl BoxCode {
     ///
     /// FourCC: `ctlc`
     ///
-    /// Specification: _Apple_
+    /// Specification: _AppleCTLC_
     pub const CTLC: BoxCode = BoxCode::new(*b"ctlc");
     /// (composition) time to sample
     ///
