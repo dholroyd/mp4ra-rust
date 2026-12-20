@@ -65,6 +65,7 @@ fn main() {
 
     let file = syn::File {
         shebang: None,
+        frontmatter: None,
         attrs: vec![],
         items,
     };
